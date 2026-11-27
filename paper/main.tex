@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\oP}{o_{\PP}}
+
+\title{A sharp threshold for random Egyptian fractions}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Keep each integer $2\le n\le N$ independently with probability $p$, and call the resulting random set $A_{N,p}$. Its reciprocal sum $\sum_{n\in A_{N,p}}1/n$ must be at least $1$ if some subset of $A_{N,p}$ is to have reciprocal sum exactly $1$. We prove that this obvious necessary condition is also sufficient, with probability tending to one, whenever $p\log N$ stays in a compact subinterval of $(0,\infty)$. Consequently the threshold for $A_{N,p}$ to contain an Egyptian-fraction representation of $1$ is $p\sim1/\log N$. More precisely, the transition happens in the window $1/p=\log N-\log\log N+O(1)$, where the probability of a representation converges to an explicit tail probability of a stable law of index one. The proof has three ingredients, each a fixed (non-random) set of denominators kept in reserve: two of them, built using Croot's theorem on subset sums of modular inverses, clear large primes and prime powers from the denominator of a partial sum; the third, built using a theorem of Szemer\'edi and Vu on long progressions in sumsets, completes any small remaining difference exactly.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Egyptian fractions; random sets; sharp thresholds; subset sums; stable laws.
+
+\noindent\textbf{MSC 2020.} Primary 11D68; Secondary 11B75, 60F05.
+
+\tableofcontents
+
+%======================================================================
+\section{Introduction}\label{sec:intro}
+%======================================================================
+
+\subsection{Background}
+An \emph{Egyptian fraction} representation of a positive rational number is a way of writing it as a finite sum of reciprocals of distinct positive integers. Erd\H{o}s and Graham asked whether every colouring of $\{2,3,\dots\}$ with finitely many colours contains a finite one-coloured set whose reciprocals sum to $1$; Croot proved that it does \cite{Croot2003}. Bloom later proved that every set $A$ of positive integers with positive upper density, meaning $\limsup_{M\to\infty}|A\cap\{1,\dots,M\}|/M>0$, contains a finite subset whose reciprocals sum to $1$ \cite[Theorem~1.2]{Bloom}.
+
+This paper studies a random version of the question. Let $N\ge3$ and $0<p<1$. Let $X_2,\dots,X_N$ be independent random variables with $\PP(X_n=1)=p$ and $\PP(X_n=0)=1-p$, and put
+\[
+A_{N,p}=\{2\le n\le N:\ X_n=1\},\qquad S_{N,p}=\sum_{n=2}^N\frac{X_n}{n}.
+\]
+For a finite set $B$ of positive integers let $H(B)=\sum_{n\in B}1/n$ be its \emph{reciprocal mass} ($H(\emptyset)=0$), and let
+\[
+E_{N,p}=\{\text{some } B\subseteq A_{N,p}\text{ has }H(B)=1\}.
+\]
+(The integer $1$ is excluded from $A_{N,p}$ so that the trivial representation $1=1/1$ does not count.) Clearly $E_{N,p}\subseteq\{S_{N,p}\ge1\}$.
+
+For an arbitrary set the condition $S\ge1$ is far from sufficient: the reciprocals of the primes have divergent sum, yet no nonempty finite sum of distinct prime reciprocals is an integer (multiply by the product of the chosen primes and reduce modulo one of them). Our main result says that in the random model such arithmetic obstructions disappear.
+
+\subsection{Notation}
+We use $\PP$, $\EE$ and $\Var$ for probability, expectation and variance. All logarithms are natural. For real $a\le b$, $[a,b]_\Z=[a,b]\cap\Z$; $\lfloor x\rfloor$ and $\lceil x\rceil$ are the floor and ceiling. Write $h_m=\sum_{n=1}^m1/n$ for the harmonic numbers, $\gamma=\lim_m(h_m-\log m)$ for Euler's constant, and $\lcm$ for the least common multiple. For large $N$ we set
+\[
+L=\log N,\qquad\ell=\log L,\qquad z=\lfloor L^{1/2}\rfloor,\qquad D=\lcm(1,2,\dots,z).
+\]
+By the prime number theorem $\log D\sim z$, so $\log D/\log N\to0$.
+
+For eventually positive $g$, $f=O(g)$ and $f\ll g$ mean $|f|\le Cg$ for all large $N$ with $C$ independent of $N$; $f\gg g$ means $g\ll f$, and $f\asymp g$ means both. Subscripts record what $C$ may depend on. $f=o(g)$ means $f/g\to0$ and $f\sim g$ means $f/g\to1$. Limits are as $N\to\infty$. The indicator $\one_{\mathcal A}$ is $1$ if $\mathcal A$ holds and $0$ otherwise. For random $Y_N$ and deterministic $a_N>0$, $Y_N=\oP(a_N)$ means $\PP(|Y_N|>\eta a_N)\to0$ for every $\eta>0$; ``$\Rightarrow$'' denotes convergence in distribution. Statements ``uniformly for $c_0/L\le p\le c_1/L$'' are for fixed $0<c_0\le c_1$.
+
+We use repeatedly the binomial lower-tail bound: if $Y$ is binomial with mean $\mu$, then
+\begin{equation}\label{eq:chernoff}
+\PP(Y\le\mu/2)\le e^{-\mu/8}.
+\end{equation}
+(Markov's inequality applied to $e^{-Y}$ gives $\PP(Y\le\mu/2)\le e^{\mu/2}\EE e^{-Y}\le\exp(-\mu(\tfrac12-e^{-1}))\le e^{-\mu/8}$.)
+
+\subsection{Results}
+
+\begin{theorem}[Reciprocal mass suffices]\label{thm:main}
+For fixed $0<c_0\le c_1$,
+\[
+\sup_{c_0/\log N\le p\le c_1/\log N}\PP\bigl(\{S_{N,p}\ge1\}\setminus E_{N,p}\bigr)\longrightarrow0 .
+\]
+\end{theorem}
+
+The limiting probability is described by a stable law. Let $Z$ be a real random variable with characteristic function
+\begin{equation}\label{eq:charZ}
+\EE e^{itZ}=\exp\Bigl(-\frac\pi2|t|+it(1-\gamma-\log|t|)\Bigr)\quad(t\ne0),\qquad\EE e^{i0Z}=1 .
+\end{equation}
+Proposition~\ref{prop:stable} shows that this law exists and has a continuous density. It is \emph{stable of index one}: by \eqref{eq:charZ}, the sum of $m$ independent copies of $Z$ has the same distribution as $mZ+m\log m$. Its left tail is very thin, while $\PP(Z>x)\sim1/x$ as $x\to\infty$ (the L\'evy measure in \eqref{eq:levy} below is $du/u^2$, whose tail beyond $x$ is $1/x$).
+
+\begin{corollary}[The critical window]\label{cor:window}
+For fixed $s\in\R$ and large $N$, put $p_N(s)=1/(\log N-\log\log N+s)$. Then
+\[
+\PP\bigl(E_{N,p_N(s)}\bigr)\longrightarrow\PP(Z\ge s).
+\]
+\end{corollary}
+
+\begin{corollary}[Leading-order threshold]\label{cor:threshold}
+For every fixed $\varepsilon\in(0,1)$,
+\[
+\PP\bigl(E_{N,(1-\varepsilon)/\log N}\bigr)\to0,\qquad\PP\bigl(E_{N,(1+\varepsilon)/\log N}\bigr)\to1 .
+\]
+Moreover $\PP(E_{N,1/\log N})\to0$.
+\end{corollary}
+
+In terms of $p$, the critical window has width of order $(\log N)^{-2}$, and it is centred at $1/\log N+(\log\log N+O(1))/(\log N)^2$, slightly above the value $1/\log N$ at which $\EE S_{N,p}\approx1$. So the expected reciprocal mass alone does not locate the transition at this finer scale; the heavy right tail of $Z$ is responsible. For the same reason the convergence $\PP(E_{N,1/\log N})\to0$ is very slow: the probability is about $\PP(Z\ge\log\log N)\approx1/\log\log N$.
+
+\subsection{Relation to earlier work}
+Croot \cite[Proposition~2 and Section~1]{Croot1999} used subset sums of modular inverses to remove prime powers from denominators, and Martin \cite[Sections~4 and~5]{Martin} developed related estimates and ``correction sets''. We use Croot's Proposition~2 (Lemma~\ref{lem:croot} below) as the main input for removing large primes. Our correction sets are fixed in advance, and are chosen so that after the random thinning a single high-probability event supplies every residue class that may be needed.
+
+For arbitrary subsets of $\{1,\dots,N\}$, Liu and Sawhney \cite[Theorem~1.1]{LiuSawhney} proved that reciprocal mass at least $(\log N)^{4/5+\varepsilon}$ suffices for a representation of $1$, and their Theorem~1.2 gives the exponential growth rate of the number of representations. Independently, Conlon, Fox, He, Mubayi, Pham, Suk and Verstra\"ete \cite[Theorem~1]{CFHMPSV} determined this growth rate for every fixed positive rational; their proof sets aside a reserved set to reduce denominators and then completes an approximate sum exactly \cite[Section~4]{CFHMPSV}. In Theorem~\ref{thm:main} the expected reciprocal mass is bounded, so these deterministic results do not apply; and a threshold for random sets also requires the representations to survive random thinning. Our reserves keep their properties with probability tending to one even though only a proportion $p$ of their elements is available.
+
+\subsection{Outline}
+Section~\ref{sec:stable} proves the stable limit for $S_{N,p}$. The arithmetic part sets aside three fixed sets of denominators, called \emph{reserves}, each of reciprocal mass $o(1)$, so that removing them changes $S_{N,p}$ only by $\oP(p)$:
+\begin{itemize}
+\item the \emph{cancellation reserve} $\cR$ (Proposition~\ref{prop:cancel}) removes every prime larger than a cutoff $Q\approx2(\log N)^K$ from the denominator of a partial sum;
+\item the \emph{prime-power reserve} $\cT$ (Proposition~\ref{prop:descent}) then removes every prime power larger than $z$, leaving a denominator dividing $D$;
+\item the \emph{completion reserve} $\cF$ (Proposition~\ref{prop:completion}) has retained reciprocal subset sums covering every multiple of $1/D$ between $1/(4z^{10})$ and $1/(2z^{10})$.
+\end{itemize}
+Section~\ref{sec:proof} chooses a partial sum slightly below $1$ from the rest of $A_{N,p}$, corrects its denominator with $\cR$ and $\cT$, and completes it exactly with $\cF$. Appendix~\ref{app:verification} describes the accompanying numerical checks.
+
+%======================================================================
+\section{The distribution of the reciprocal mass}\label{sec:stable}
+%======================================================================
+
+\begin{proposition}\label{prop:lln}
+If $p\log N\to c\in[0,\infty)$, then $S_{N,p}\to c$ in probability. Consequently $\PP(E_{N,p})\to0$ when $c<1$.
+\end{proposition}
+
+\begin{proof}
+We have $\EE S_{N,p}=p(h_N-1)=p\log N+O(p)$ and $\Var S_{N,p}=p(1-p)\sum_{n=2}^N n^{-2}=O(p)$. Since $p\to0$, Chebyshev's inequality gives the convergence, and $E_{N,p}\subseteq\{S_{N,p}\ge1\}$.
+\end{proof}
+
+\begin{proposition}\label{prop:stable}
+Suppose $p=p_N\to0$ and $Np\to\infty$. Then
+\[
+\frac{S_{N,p}}{p}-\log(Np)\Rightarrow Z,
+\]
+where $Z$ has characteristic function \eqref{eq:charZ}. Equivalently,
+\begin{equation}\label{eq:levy}
+\log\EE e^{itZ}=\int_0^\infty\frac{e^{itu}-1-itu\one_{u\le1}}{u^2}\,du .
+\end{equation}
+The law of $Z$ has a bounded continuous density.
+\end{proposition}
+
+\begin{proof}
+Put $Z_N=S_{N,p}/p-\log(Np)$ and fix $t\in\R$. By independence, using the branch of the logarithm that is continuous in $t$ and vanishes at $t=0$,
+\[
+\log\EE e^{itZ_N}=\sum_{n=2}^N\log\bigl(1+p(e^{it/(pn)}-1)\bigr)-it\log(Np).
+\]
+For small $p$, expand $\log(1+w)=w+O(|w|^2)$. Since $|e^{it/(pn)}-1|\le\min\{2,|t|/(pn)\}$, the quadratic remainders add up to $O_t\bigl(p^2\sum_{n\ge2}\min\{1,(pn)^{-2}\}\bigr)=O_t(p)$. With $f_t(x)=e^{it/x}-1-itx^{-1}\one_{x\ge1}$ we obtain
+\[
+\log\EE e^{itZ_N}=p\sum_{n=2}^Nf_t(pn)+it\Bigl(\sum_{\substack{2\le n\le N\\ pn\ge1}}\frac1n-\log(Np)\Bigr)+O_t(p).
+\]
+The bracket tends to $0$, since $\sum_{1/p\le n\le N}1/n=\log(Np)+o(1)$. The function $f_t$ is bounded on $(0,1)$, satisfies $f_t(x)=O_t(x^{-2})$ as $x\to\infty$, and is Riemann integrable on compact subintervals of $(0,\infty)$. Splitting the sum and the integral at fixed $\eta$ and $R$ and then letting $\eta\downarrow0$, $R\to\infty$ shows that $p\sum_{n=2}^Nf_t(pn)\to\int_0^\infty f_t(x)\,dx$, a Riemann sum with mesh $p$.
+
+The substitution $u=1/x$ turns $\int_0^\infty f_t$ into the right side of \eqref{eq:levy}. Its real part is $\int_0^\infty(\cos(tu)-1)u^{-2}\,du=-\pi|t|/2$. For the imaginary part with $t>0$, integrate by parts on $(0,1)$ and $(1,\infty)$ separately: the boundary terms contribute $t$, and what remains is $t\int_0^\infty(\cos(tu)-\one_{u\le1})u^{-1}\,du=t(-\gamma-\log t)$, an improper integral at infinity. Thus the imaginary part is $t(1-\gamma-\log t)$, and by symmetry the formula \eqref{eq:charZ} holds for all $t$. The resulting function is continuous at $0$, so L\'evy's continuity theorem gives both the existence of $Z$ and the convergence. Finally $|\EE e^{itZ}|=e^{-\pi|t|/2}$ is integrable, so Fourier inversion yields a bounded continuous density.
+\end{proof}
+
+\begin{corollary}\label{cor:Sge1}
+For fixed $s\in\R$, $\PP(S_{N,p_N(s)}\ge1)\to\PP(Z\ge s)$. At $p=1/\log N$, $\PP(S_{N,p}\ge1)\to0$.
+\end{corollary}
+
+\begin{proof}
+Note $\{S_{N,p}\ge1\}=\{Z_N\ge p^{-1}-\log(Np)\}$. For $p=p_N(s)$ we have $\log p=-\ell+o(1)$, so $p^{-1}-\log(Np)=(L-\ell+s)-L-\log p=s+o(1)$. Proposition~\ref{prop:stable} and the continuity of the distribution function of $Z$ give the first claim. At $p=1/L$ the threshold $p^{-1}-\log(Np)$ equals $\ell\to\infty$, so the probability tends to $0$.
+\end{proof}
+
+%======================================================================
+\section{Correcting the denominator}\label{sec:denominators}
+%======================================================================
+
+\subsection{Definitions}
+For a rational number $x=a/b$ in lowest terms with $b>0$, write $\den(x)=b$; so $\den(0)=1$. A \emph{prime power} is $r^a$ with $r$ prime and $a\ge1$; it is \emph{proper} if $a\ge2$. Let $P^*(n)$ be the largest prime power dividing $n$ ($P^*(1)=1$). For $u\ge1$ let $D_u=\lcm(1,\dots,u)$, so $D=D_z$, and $n\mid D_u$ exactly when $P^*(n)\le u$. A rational number may be reduced modulo an integer $m\ge2$ when its reduced denominator is coprime to $m$, using the inverse of the denominator modulo $m$.
+
+Fix $K>6$ and put
+\[
+y_K=\Bigl\lfloor\frac N{L^K}\Bigr\rfloor,\qquad Q=Q_{N,K}=\lceil2L^K\rceil .
+\]
+For large $N$, $2<z<Q<y_K$. Let $\cG=\cG_{N,K}$ be the set of $2\le n\le N$ such that every prime factor of $n$ is at most $y_K$, and every proper prime power dividing $n$ is at most $Q$. Every element of $\cG$ divides
+\begin{equation}\label{eq:V}
+V=D_Q\prod_{Q<q\le y_K,\ q\text{ prime}}q,
+\end{equation}
+so primes larger than $Q$ appear in elements of $\cG$ only to the first power.
+
+\begin{lemma}\label{lem:discard}
+For every fixed $K>6$,
+\[
+H\bigl(\{2,\dots,N\}\setminus\cG\bigr)\ll_K\frac{\ell^2}L+L^{2-K/2}=o(1).
+\]
+Consequently $H(A_{N,p}\setminus\cG)=\oP(p)$ for every sequence $0<p=p_N<1$.
+\end{lemma}
+
+\begin{proof}
+Integers with a prime factor $q>y_K$ contribute at most
+\[
+\sum_{y_K<q\le N}\frac1q\sum_{m\le N/q}\frac1m\le h_{\lfloor N/y_K\rfloor}\sum_{y_K<q\le N}\frac1q .
+\]
+Here $h_{\lfloor N/y_K\rfloor}=O_K(\ell)$, and Mertens' estimate gives $\sum_{y_K<q\le N}1/q=\log L-\log\log y_K+O(1/\log y_K)=O_K(\ell/L)$. So this contribution is $O_K(\ell^2/L)$.
+
+Integers divisible by a proper prime power larger than $Q$ are divisible by $m^a$ for some integer $m\ge2$ and $a\ge2$ with $m^a>Q$ (allowing all integer bases only overcounts). Their contribution is at most $h_N\sum_{2\le a\le L/\log2}\sum_{m>Q^{1/a}}m^{-a}$. Comparing with an integral, for every $a\ge2$,
+\[
+\sum_{m>Q^{1/a}}m^{-a}\le Q^{-1}+\frac{Q^{1/a-1}}{a-1}\le2Q^{-1/2}.
+\]
+There are $O(L)$ exponents, giving $O(L^2Q^{-1/2})=O_K(L^{2-K/2})$. Finally, $\EE H(A_{N,p}\setminus\cG)$ is $p$ times the deterministic bound, and Markov's inequality gives the last claim.
+\end{proof}
+
+\subsection{Removing large primes}
+
+\begin{lemma}[Croot {\cite[Proposition~2]{Croot1999}}]\label{lem:croot}
+For every fixed $\varepsilon>0$ there is $m_\varepsilon$ such that for every integer $m>m_\varepsilon$ the following holds. If $r_1,\dots,r_k$ are distinct primes coprime to $m$ with
+\[
+k>(\log m)^{3+2\varepsilon},\qquad r_i<(\log m)^{3+3\varepsilon},
+\]
+then every residue class modulo $m$ is a sum of the inverses (modulo $m$) of some subset of the $r_i$.
+\end{lemma}
+
+\begin{lemma}[Divisors of a primorial]\label{lem:primorial}
+Let $\Pi$ be a product of the first several primes (possibly the empty product $1$). For every real $t$ with $1\le t\le\Pi$ there is a divisor $d$ of $\Pi$ with $t/2\le d\le t$.
+\end{lemma}
+
+\begin{proof}
+We show that the intervals $[d,2d]$, $d\mid\Pi$, cover $[1,2\Pi]$; applied to $t$ this gives the claim. This is clear for $\Pi=1$. Suppose it holds for $\Pi$ and let $r$ be the next prime. Then $r\le2\Pi$ (by Bertrand's postulate if $\Pi>1$, and directly if $\Pi=1$). The old intervals cover $[1,2\Pi]$ and their multiples by $r$ cover $[r,2r\Pi]$; since $r\le2\Pi$ these overlap.
+\end{proof}
+
+\begin{proposition}[Removing large primes]\label{prop:cancel}
+Fix $K>6$ and $0<c_0\le c_1$. There is a fixed set $\cR=\cR_{N,K}\subseteq\cG\cap(N/2,N]$ with
+\begin{equation}\label{eq:Rmass}
+H(\cR)\ll_K\frac1{L\ell}
+\end{equation}
+such that, uniformly for $c_0/L\le p\le c_1/L$, the following event has probability tending to one: for every $B\subseteq A_{N,p}\cap(\cG\setminus\cR)$ there is $\mathcal C\subseteq A_{N,p}\cap\cR$ with
+\begin{equation}\label{eq:cancel}
+\den\bigl(H(B)+H(\mathcal C)\bigr)\mid D_Q,\qquad0\le H(\mathcal C)\le\kappa_KL^{-1-K/6},
+\end{equation}
+where $\kappa_K>0$ depends only on $K$. The same event works for every $B$, including sets chosen after observing $A_{N,p}$.
+\end{proposition}
+
+\begin{proof}
+\emph{The pools.} Let $\Pi_N=\prod_{r\le2L}r$ (product over primes); by the prime number theorem $\log\Pi_N\sim2L$, so $\Pi_N>N$. For each prime $q$ with $Q<q\le y_K$ put $t_q=N/(qL^K)$, so $1\le t_q\le N$. By Lemma~\ref{lem:primorial} choose the least divisor $d_q$ of $\Pi_N$ with $t_q/2\le d_q\le t_q$, and set
+\[
+M_q=\frac N{qd_q},\qquad\cR_q=\{qd_qr:\ r\text{ prime},\ M_q/2<r\le M_q\}.
+\]
+Then
+\begin{equation}\label{eq:Mq}
+L^K\le M_q\le2L^K,\qquad\cR_q\subseteq(N/2,N].
+\end{equation}
+For large $N$ every prime $r$ used here satisfies $2L<r\le2L^K\le Q<q$. So $qd_qr$ is squarefree (the primes of $d_q$ are at most $2L$) and its only prime factor larger than $Q$ is $q$. Hence $\cR_q\subseteq\cG$, and the pools $\cR_q$ are pairwise disjoint. Let $\cR=\bigcup_{Q<q\le y_K}\cR_q$. By the prime number theorem, uniformly at the scales \eqref{eq:Mq},
+\begin{equation}\label{eq:poolsize}
+|\cR_q|=\pi(M_q)-\pi(M_q/2)\asymp_K\frac{L^K}\ell ,
+\end{equation}
+where $\pi(x)$ is the number of primes up to $x$. Each reciprocal in $\cR$ is at most $2/N$, so $H(\cR)\ll_K\pi(y_K)L^K/(N\ell)\ll_K1/(L\ell)$, which is \eqref{eq:Rmass}.
+
+\emph{Enough retained elements in every pool.} Put
+\[
+\varepsilon_K=\frac{5K-18}{12}>0,\qquad b_K=\frac{5K}6,\qquad k_N=\lceil2L^{b_K}\rceil .
+\]
+The number $Y_q=|A_{N,p}\cap\cR_q|$ is binomial with mean $\mu_q=p|\cR_q|\gg_{K,c_0}L^{K-1}/\ell$. Since $K-1-b_K=K/6-1>0$, $\mu_q/k_N\to\infty$, and \eqref{eq:chernoff} gives $\PP(Y_q<k_N)\le e^{-\mu_q/8}$ for large $N$. A union bound over fewer than $N$ primes shows that, outside an event of probability at most $N\exp(-c_{K,c_0}L^{K-1}/\ell)=o(1)$, every pool contains at least $k_N$ retained elements. We work on this event. In each pool select exactly $k_N$ retained elements and let $\cP_q$ be the set of their primes $r$.
+
+\emph{Covering all residues.} To apply Lemma~\ref{lem:croot} uniformly, choose $a_q\ge0$ with $N\le m_q:=q2^{a_q}<2N$. Each $r\in\cP_q$ is odd and smaller than $q$, hence coprime to $m_q$. Since $3+2\varepsilon_K=b_K$ and $3+3\varepsilon_K=K+(K-6)/4>K$, for large $N$
+\[
+k_N>(\log m_q)^{3+2\varepsilon_K},\qquad r\le2L^K<(\log m_q)^{3+3\varepsilon_K}.
+\]
+By Lemma~\ref{lem:croot}, the inverses of the elements of $\cP_q$ have subset sums covering every residue class modulo $m_q$, hence modulo $q$.
+
+\emph{The correction.} Fix $B\subseteq A_{N,p}\cap(\cG\setminus\cR)$. Every denominator in $H(B)$ divides $V$, so it is divisible by $q$ at most once; therefore $qH(B)$ has reduced denominator coprime to $q$ and has a residue modulo $q$. Choose $\mathcal C_q$ among the selected elements of $\cR_q$ so that
+\[
+\sum_{qd_qr\in\mathcal C_q}r^{-1}\equiv-d_q\,qH(B)\pmod q .
+\]
+Since $qH(\mathcal C_q)=\sum 1/(d_qr)$ and $d_q$ is coprime to $q$, this gives $q\bigl(H(B)+H(\mathcal C_q)\bigr)\equiv0\pmod q$, so $q\nmid\den(H(B)+H(\mathcal C_q))$. For $q'\ne q$, the elements of $\cR_{q'}$ are coprime to $q$, so adding $H(\mathcal C_{q'})$ does not change the $q$-part of the denominator: the corrections for different $q$ do not interfere. Let $\mathcal C=\bigcup_q\mathcal C_q$. Then all primes $q\in(Q,y_K]$ are removed simultaneously, and since every denominator in $B\cup\mathcal C$ divides $V$, \eqref{eq:V} gives $\den(H(B)+H(\mathcal C))\mid D_Q$.
+
+Finally each $\mathcal C_q$ has at most $k_N$ elements, each larger than $N/2$, so $H(\mathcal C)\le2k_N\pi(y_K)/N\ll_KL^{b_K-K-1}=L^{-1-K/6}$. The selected elements, and hence the available residues, were fixed before $B$; no union bound over the possible $B$ is needed.
+\end{proof}
+
+\subsection{Removing the remaining prime powers}
+
+\begin{lemma}\label{lem:subsetsum}
+Let $q\ge2$. Any $q-1$ integers coprime to $q$ (repetitions allowed) have subset sums covering every residue class modulo $q$.
+\end{lemma}
+
+\begin{proof}
+Let $u_1,\dots,u_{q-1}$ be the integers and $\Sigma_j$ the set of residues of subset sums of the first $j$ of them, with $\Sigma_0=\{0\}$. Then $\Sigma_j=\Sigma_{j-1}\cup(\Sigma_{j-1}+u_j)$. If $|\Sigma_j|=|\Sigma_{j-1}|$, then $\Sigma_{j-1}+u_j=\Sigma_{j-1}$; since $u_j$ generates $\Z/q\Z$, a nonempty set invariant under translation by $u_j$ is everything. So $|\Sigma_j|$ grows by at least one at each step until it reaches $q$.
+\end{proof}
+
+\begin{proposition}[Removing prime powers above $z$]\label{prop:descent}
+Fix $K>6$ and $0<c_0\le c_1$. There is a fixed set
+\[
+\cT=\cT_{N,K}\subseteq\{2\le n\le Q^{15}:\ z<P^*(n)\le Q\}\subseteq\cG
+\]
+with $H(\cT)\ll(\log z)^{-13}=o(1)$ such that, uniformly for $c_0/L\le p\le c_1/L$, with probability tending to one: every rational $x$ with $\den(x)\mid D_Q$ admits some $\mathcal C'\subseteq A_{N,p}\cap\cT$ with
+\[
+\den\bigl(x+H(\mathcal C')\bigr)\mid D,\qquad0\le H(\mathcal C')\ll z^{-13}.
+\]
+All elements of $\cT$ are smaller than $N/2$ for large $N$.
+\end{proposition}
+
+\begin{proof}
+\emph{The pools.} For each prime power $q$ with $z<q\le Q$ let $\cP(q)$ be the set of primes in $(q/2,q)$, and
+\[
+\cT_q=\Bigl\{q\prod_{r\in\cJ}r:\ \cJ\subseteq\cP(q),\ |\cJ|=14\Bigr\}.
+\]
+No prime of $\cP(q)$ divides $q$ for large $N$: if $q$ is prime this is because the interval is open at $q$, and if $q=s^a$ with $a\ge2$ then $s\le\sqrt q<q/2$. So every element $n$ of $\cT_q$ has $P^*(n)=q$; the pools are disjoint, and $q^{15}/2^{14}<n<q^{15}\le Q^{15}<N/2$. Every such $n$ divides $D_Q$ and lies in $\cG$.
+
+\emph{Enough retained elements.} By the prime number theorem $|\cP(q)|\asymp q/\log q$ uniformly for $q>z$, so $|\cT_q|=\binom{|\cP(q)|}{14}\asymp q^{14}/(\log q)^{14}$. Let $Y_q=|A_{N,p}\cap\cT_q|$ and $\mu_q=\EE Y_q$. Uniformly for prime powers $q\in(z,Q]$,
+\[
+\mu_q\gg_{c_0}\frac{q^{14}}{L(\log q)^{14}},\qquad\frac{\mu_q}q\gg_{c_0}\frac{z^{13}}{L(\log z)^{14}}\to\infty,\qquad\min_{z<q\le Q}\mu_q\gg_{c_0}\frac{L^6}{(\log L)^{14}},
+\]
+using $z\asymp L^{1/2}$ and the eventual monotonicity of $t^{13}/(\log t)^{14}$. By \eqref{eq:chernoff} and a union bound over at most $Q$ prime powers, with probability tending to one every pool $\cT_q$ has at least $q-1$ retained elements. Work on this event and select $q-1$ retained elements $qu$ (with $u=\prod_{r\in\cJ}r$) in each pool. The cofactors $u$ are coprime to $q$, so by Lemma~\ref{lem:subsetsum} the subset sums of their inverses $u^{-1}$ cover every residue modulo $q$.
+
+\emph{The descent.} Fix $x$ with $\den(x)\mid D_Q$ and process the prime powers in $(z,Q]$ in decreasing order, keeping a current value $x_q$ (initially $x$). We maintain the invariant that no prime power larger than the current $q$ divides $\den(x_q)$; initially this holds because $\den(x)\mid D_Q$. At the step $q=r^a$: if $q\nmid\den(x_q)$, make no change. Otherwise $v_r(\den(x_q))=a$ by the invariant, so $qx_q$ has reduced denominator coprime to $r$. Since coverage modulo $q$ implies coverage modulo $r$, we can choose $\mathcal C_q$ among the selected elements of $\cT_q$ with
+\[
+\sum_{qu\in\mathcal C_q}u^{-1}\equiv-qx_q\pmod r .
+\]
+Then $q\bigl(x_q+H(\mathcal C_q)\bigr)\equiv0\pmod r$, so the exponent of $r$ in the denominator drops to at most $a-1$. The new denominators $qu$ introduce only the primes of $u$, which lie in $(q/2,q)$, to the first power; these are smaller than $q$, so the invariant is preserved for the next prime power, and they will be dealt with later if they exceed $z$. At the end no prime power larger than $z$ divides the denominator, that is, the denominator divides $D$.
+
+\emph{Sizes.} The pools are disjoint, each correction uses at most $q-1$ elements, and every element of $\cT_q$ exceeds $q^{15}/2^{14}$. So $\mathcal C'=\bigcup_q\mathcal C_q$ satisfies $H(\mathcal C')\le2^{14}\sum_{m>z}m^{-14}\ll z^{-13}$. The same event works for every $x$. Finally $\sum_{r\in\cP(q)}1/r\ll1/\log q$, so $H(\cT_q)\ll q^{-1}(\log q)^{-14}$ and $H(\cT)\ll\sum_{m>z}m^{-1}(\log m)^{-14}\ll(\log z)^{-13}$.
+\end{proof}
+
+%======================================================================
+\section{An exact completion reserve}\label{sec:completion}
+%======================================================================
+
+For a finite set $\cS$ of positive integers let $\Sigma_\Z(\cS)=\{\sum_{w\in\cF'}w:\cF'\subseteq\cS\}$ be its set of integer subset sums, and for a set $B$ of denominators let $\Sigma(B)=\{H(B'):B'\subseteq B\}$; the empty subset is allowed in both. Proposition~\ref{prop:completion} is the only result of this section used later.
+
+\begin{lemma}[From Szemer\'edi--Vu]\label{lem:SV}
+There are absolute constants $c_{\rm SV},C_{\rm SV}>0$ with the following property. If $T\ge1$ is an integer and $\cS\subseteq\{1,\dots,T\}$ has $M$ elements with $M^2\ge C_{\rm SV}T$, then $\Sigma_\Z(\cS)$ contains an arithmetic progression
+\[
+a_0+\Delta\{0,1,\dots,\tau\},\qquad\Delta\ge1,\quad\tau\ge c_{\rm SV}M^2,\quad a_0+\Delta\tau\le MT .
+\]
+In particular $\Delta\le T/(c_{\rm SV}M)$.
+\end{lemma}
+
+\begin{proof}
+The one-dimensional case of the restricted-sumset theorem of Szemer\'edi and Vu \cite[Theorem~7.1]{SzemerediVu} states that there are constants $C,c>0$ such that, if $1\le b\le M/2$ and $bM\ge CT$, then the set of sums of $b$ \emph{distinct} elements of $\cS$ contains an arithmetic progression with at least $cbM$ terms. Take $b=\lfloor M/2\rfloor$; after enlarging $C_{\rm SV}$, the hypothesis $M^2\ge C_{\rm SV}T$ gives $bM\ge CT$ and makes $M$ large; after decreasing $c_{\rm SV}$ we get $\tau\ge c_{\rm SV}M^2$. Every such sum lies in $[0,MT]$, which gives the remaining bounds.
+\end{proof}
+
+\begin{lemma}[Divisors of $D$ in multiplicative intervals]\label{lem:divisors}
+Fix $k\in\N$ and put $\lambda_k=2\cdot4^k$. For all large $z$, uniformly for $z^k\le U\le D/z^k$, the interval $[U/\lambda_k,U]$ contains at least $c_k(z/\log z)^k$ distinct divisors of $D=\lcm(1,\dots,z)$, where $c_k>0$ depends only on $k$.
+\end{lemma}
+
+\begin{proof}
+Let $\Pi_z=\prod_{r\le z}r$ (primes). First suppose $U\le\lambda_k\sqrt D$, and let $t=U/z^k\ge1$. Then $\log t\le\frac12\log D+O_k(1)=(\frac12+o(1))z$, while $\log\Pi_z\sim z$, so $t\le\Pi_z$ for large $z$. By Lemma~\ref{lem:primorial} choose $d\mid\Pi_z$ with $t/2\le d\le t$. There are $(\frac34+o(1))z/\log z$ primes in $[z/4,z]$, and at most $\log d/\log(z/4)\le(\frac12+o(1))z/\log z$ of them divide $d$; so at least $(\frac14+o(1))z/\log z$ of them are available. For any $k$ distinct available primes with product $v\in[(z/4)^k,z^k]$, the number $dv$ is a divisor of $\Pi_z$, hence of $D$, and $U/(2\cdot4^k)\le dv\le U$. Different choices give different divisors, and there are at least $c_k(z/\log z)^k$ of them.
+
+If $U>\lambda_k\sqrt D$, apply the first case to $U'=\lambda_kD/U$, which satisfies $z^k\le U'<\sqrt D$. The resulting divisors $e\in[D/U,\lambda_kD/U]$ give, via the injective map $e\mapsto D/e$, divisors of $D$ in $[U/\lambda_k,U]$.
+\end{proof}
+
+\begin{proposition}[An exact completion reserve]\label{prop:completion}
+Fix $0<c_0\le c_1$. There is a fixed set $\cF=\cF_N\subseteq\{2\le n\le D:\ n\mid D\}$ with $H(\cF)=o(1)$ such that, uniformly for $c_0/L\le p\le c_1/L$, with probability tending to one,
+\begin{equation}\label{eq:completion}
+\Bigl\{\frac kD:\ k\in\Z,\ \frac1{4z^{10}}\le\frac kD\le\frac1{2z^{10}}\Bigr\}\subseteq\Sigma(A_{N,p}\cap\cF).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We describe the reserve through the \emph{weights} $w=D/n$ of its elements $n$: then $H(\{n\})=w/D$, so reciprocal subset sums of a set of divisors of $D$ are $1/D$ times integer subset sums of the weights. Retaining $n$ is the same as retaining its weight, and distinct weights are retained independently with probability $p$. All weights below are divisors of $D$ smaller than $D$.
+
+\emph{Step 1: an arithmetic progression.} Put $T=z^{20}$ and let $\cP_z$ be the set of primes in $(z/2,z]$. For $j=10,20$ let $\cW_j$ be the set of products of $j$ distinct primes of $\cP_z$. These are squarefree divisors of $D$, the two sets are disjoint, every weight in $\cW_j$ is at most $z^j$, and $|\cW_j|=\binom{|\cP_z|}j\asymp_jz^j/(\log z)^j$. Let $\cS_j$ be the set of retained weights in $\cW_j$, and $\cS=\cS_{20}$, $M=|\cS|$. By \eqref{eq:chernoff}, with probability tending to one,
+\begin{equation}\label{eq:Msize}
+M\gg_{c_0}\frac T{L(\log z)^{20}} ;
+\end{equation}
+in particular $M^2/T\to\infty$ (recall $T=z^{20}\asymp L^{10}$). Lemma~\ref{lem:SV} gives
+\[
+a_0+\Delta\{0,\dots,\tau\}\subseteq\Sigma_\Z(\cS),\qquad\tau\ge c_{\rm SV}M^2,\qquad a_0+\Delta\tau\le MT,
+\]
+and $\Delta\ll_{c_0}L(\log z)^{20}<L^2$ for large $N$.
+
+\emph{Step 2: filling the residue classes.} For every integer $1\le\Delta\le L^2$, at most five primes of $\cP_z$ divide $\Delta$, because six of them would have product at least $(z/2)^6>L^2$. Hence the number of weights in $\cW_{10}$ coprime to $\Delta$ is $\gg z^{10}/(\log z)^{10}$, and their retained number has mean $\gg_{c_0}z^{10}/(L(\log z)^{10})\asymp L^4/(\log L)^{10}\gg L^2$. By \eqref{eq:chernoff} and a union bound over $\Delta\le L^2$ (failure probability at most $L^2\exp(-cL^4/(\log L)^{10})=o(1)$), with probability tending to one, for \emph{every} $\Delta\le L^2$ there are at least $\Delta-1$ retained weights in $\cW_{10}$ coprime to $\Delta$. This event does not depend on the progression of Step~1.
+
+Given the progression, if $\Delta>1$ choose $\Delta-1$ such weights; by Lemma~\ref{lem:subsetsum} their subset sums meet every residue class modulo $\Delta$. For each residue $\theta$ choose such a sum $s_\theta$, so $0\le s_\theta\le(\Delta-1)z^{10}\le L^2z^{10}$; if $\Delta=1$ take $s_0=0$. Let $s_{\max}=\max_\theta s_\theta$. Every integer $t\in[a_0+s_{\max},a_0+\Delta\tau]_\Z$ can be written as $t=s_\theta+(a_0+j\Delta)$ with $0\le j\le\tau$, by taking $\theta\equiv t-a_0\pmod\Delta$; the two subsets used are disjoint because $\cW_{10}\cap\cW_{20}=\emptyset$. Hence
+\begin{equation}\label{eq:interval}
+[I,I+\Lambda]_\Z\subseteq\Sigma_\Z(\cS_{10}\cup\cS_{20}),\qquad I\le2T^2,\qquad\Lambda/T\to\infty,
+\end{equation}
+where $I=a_0+s_{\max}\le T^2+L^2z^{10}\le2T^2$ (as $M\le|\cW_{20}|\le T$) and $\Lambda=\Delta\tau-s_{\max}\ge c_{\rm SV}M^2-L^2z^{10}\gg M^2$, using \eqref{eq:Msize}.
+
+\emph{Step 3: extending the interval.} Fix a constant $\beta$ with $\beta c_0>16$, and put $k=10$, $\lambda=\lambda_{10}=2\cdot4^{10}$ and $M_0=\lceil\beta L\log L\rceil$. Let $J$ be the largest integer with $\lambda^JT\le D/z^{10}$; for large $N$, $J\ge1$ and $J=O(z)$. For each $1\le j\le J$, Lemma~\ref{lem:divisors} gives $\gg(z/\log z)^{10}$ divisors of $D$ in $(\lambda^{j-1}T,\lambda^jT]$ (removing a possible endpoint costs at most one). Since $(z/\log z)^{10}/M_0\to\infty$, there are at least $M_0$ of them; let $\cV_j$ be the $M_0$ smallest. These blocks are pairwise disjoint and disjoint from $\cW_{10}\cup\cW_{20}$ (whose weights are at most $T$).
+
+The number of retained weights in each block is binomial with mean at least $\beta c_0\log L$, which tends to infinity and eventually exceeds $2\lambda^2$. So
+\[
+\PP\bigl(\text{some }\cV_j\text{ has fewer than }\lambda^2\text{ retained weights}\bigr)\le O(z)\exp(-\beta c_0\log L/8)=O(z\,L^{-2-\epsilon})=o(1)
+\]
+for some $\epsilon>0$ (a union bound; no independence between blocks is needed). On this event take $\lambda^2$ retained weights from each block.
+
+We use the following observation: if an integer subset-sum set contains $[I,I+\Lambda]_\Z$ and $w\le\Lambda+1$ is a new, unused weight, then the subset-sum set also contains $[I,I+\Lambda+w]_\Z$, since the interval and its translate by $w$ overlap or touch. By \eqref{eq:interval} the initial length is at least $\lambda T$. If, before block $j$ is processed, the length is at least $\lambda^jT$, then every weight of $\cV_j$ (all at most $\lambda^jT$) can be added in turn, and the $\lambda^2$ chosen weights, each larger than $\lambda^{j-1}T$, increase the length by more than $\lambda^{j+1}T$. So after the last block the length exceeds $\lambda^{J+1}T>D/z^{10}$, while the left endpoint is still $I\le2T^2=o(D/z^{10})$. In particular the subset-sum set contains every integer between $D/(4z^{10})$ and $D/(2z^{10})$.
+
+\emph{Step 4: the reserve.} Let $\cW=\cW_{10}\cup\cW_{20}\cup\bigcup_{j\le J}\cV_j$ and $\cF=\{D/w:w\in\cW\}$, a set of integers between $2$ and $D<N$. Its reciprocal mass is
+\[
+H(\cF)=\frac1D\sum_{w\in\cW}w\le\frac{2T^2}D+\frac{M_0}D\sum_{j=1}^J\lambda^jT\le\frac{2T^2}D+\frac{2M_0}{z^{10}}=o(1).
+\]
+Dividing the integer interval of Step~3 by $D$ gives \eqref{eq:completion}.
+\end{proof}
+
+%======================================================================
+\section{Proof of the main results}\label{sec:proof}
+%======================================================================
+
+The arithmetic heart of Theorem~\ref{thm:main} is the following statement: a surplus of reciprocal mass of any fixed multiple of $p$ suffices.
+
+\begin{proposition}\label{prop:surplus}
+Fix $0<c_0\le c_1$ and $\delta>0$. Uniformly for $c_0/L\le p\le c_1/L$,
+\[
+\PP\bigl(\{S_{N,p}\ge1+\delta p\}\setminus E_{N,p}\bigr)\longrightarrow0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Take $K=60$, so $Q=\lceil2L^{60}\rceil$, and use the three reserves $\cR=\cR_{N,60}$, $\cT=\cT_{N,60}$ and $\cF$ of Propositions~\ref{prop:cancel}, \ref{prop:descent} and~\ref{prop:completion}. They are pairwise disjoint: $\cR$ lies in $(N/2,N]$ while the other two lie below $N/2$; and every element of $\cT$ has $P^*(n)>z$, whereas every element of $\cF$ divides $D$. All three lie in $\cG=\cG_{N,60}$ for large $N$. Let $\cU$ be their union and
+\[
+A^\circ=A_{N,p}\cap(\cG\setminus\cU).
+\]
+The deterministic mass of $\cU$ is $o(1)$, so Lemma~\ref{lem:discard} and Markov's inequality give $0\le S_{N,p}-H(A^\circ)=\oP(p)$. Also $\EE\sum_{n\in A_{N,p},\,n\le L^{61}}1/n=O(p\log L)=o(1)$.
+
+Outside an event of probability $o(1)$: the conclusions of the three propositions hold; $H(A^\circ)\ge S_{N,p}-\delta p/2$; and the retained elements $n\le L^{61}$ have reciprocal sum less than $1/2$. Suppose these hold and $S_{N,p}\ge1+\delta p$, so $H(A^\circ)>1$.
+
+\emph{A partial sum just below $1$.} Let $\varrho_0=3/(8z^{10})$. Start with all elements of $A^\circ$ that are at most $L^{61}$ (their sum is below $1/2<1-\varrho_0$), then add the other elements of $A^\circ$ one at a time in a fixed order, stopping just before the sum would exceed $1-\varrho_0$. Since the total available exceeds $1$ and each added element contributes at most $L^{-61}$, this gives $B_0\subseteq A^\circ$ with
+\[
+1-\varrho_0-L^{-61}\le H(B_0)\le1-\varrho_0 .
+\]
+
+\emph{Correcting the denominator.} Proposition~\ref{prop:cancel} (applied to $B=B_0$) and then Proposition~\ref{prop:descent} (applied to $x=H(B_0)+H(\mathcal C)$) give a set $\mathcal C_{\rm tot}\subseteq A_{N,p}\cap(\cR\cup\cT)$, disjoint from $B_0$ and from $\cF$, with
+\[
+\den\bigl(H(B_0)+H(\mathcal C_{\rm tot})\bigr)\mid D,\qquad0\le H(\mathcal C_{\rm tot})\ll L^{-11}+z^{-13}=o(z^{-10}).
+\]
+
+\emph{Completing exactly.} The remaining difference $\varrho=1-H(B_0)-H(\mathcal C_{\rm tot})$ lies in $D^{-1}\Z$, and for large $N$
+\[
+\frac1{4z^{10}}\le\varrho_0-H(\mathcal C_{\rm tot})\le\varrho\le\varrho_0+L^{-61}\le\frac1{2z^{10}} .
+\]
+By Proposition~\ref{prop:completion} there is $F\subseteq A_{N,p}\cap\cF$ with $H(F)=\varrho$. The sets $B_0$, $\mathcal C_{\rm tot}$ and $F$ are pairwise disjoint subsets of $A_{N,p}$, and $H(B_0\cup\mathcal C_{\rm tot}\cup F)=1$. So $E_{N,p}$ occurs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $\delta>0$. By Proposition~\ref{prop:surplus}, the probability in the theorem is at most $o(1)+\PP(1\le S_{N,p}<1+\delta p)$. Take any sequence $p=p_N$ in the stated range. By Proposition~\ref{prop:stable}, $Z_N=S_{N,p}/p-\log(Np)\Rightarrow Z$. Let $\Psi_N$ and $\Psi$ be the distribution functions of $Z_N$ and $Z$. Since $\Psi$ is continuous, $\sup_t|\Psi_N(t)-\Psi(t)|\to0$ (P\'olya's theorem). As $\{1\le S_{N,p}<1+\delta p\}=\{t_N\le Z_N<t_N+\delta\}$ with $t_N=p^{-1}-\log(Np)$, the last probability is at most
+\[
+o(1)+\sup_{t\in\R}\PP(t\le Z\le t+\delta).
+\]
+Since a continuous distribution function is uniformly continuous, this supremum tends to $0$ as $\delta\downarrow0$. This proves the theorem along every sequence $p_N$ in the range; if the convergence were not uniform in $p$, a sequence violating it would contradict this.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:window}]
+For large $N$, $p_N(s)\in[1/(2L),2/L]$. By Theorem~\ref{thm:main} and $E_{N,p}\subseteq\{S_{N,p}\ge1\}$, $\PP(E_{N,p_N(s)})=\PP(S_{N,p_N(s)}\ge1)+o(1)$, and Corollary~\ref{cor:Sge1} finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+At $p=(1-\varepsilon)/L$, Proposition~\ref{prop:lln} gives $S_{N,p}\to1-\varepsilon$ in probability, so $\PP(E_{N,p})\to0$. At $p=(1+\varepsilon)/L$ it gives $S_{N,p}\to1+\varepsilon$, so $\PP(S_{N,p}\ge1)\to1$, and Theorem~\ref{thm:main} gives $\PP(E_{N,p})\to1$. At $p=1/L$, Corollary~\ref{cor:Sge1} gives $\PP(S_{N,p}\ge1)\to0$, which bounds $\PP(E_{N,p})$.
+\end{proof}
+
+%======================================================================
+\appendix
+\section{Numerical checks}\label{app:verification}
+%======================================================================
+
+The accompanying repository contains Python scripts (standard library only); \texttt{python3 verification/run\_all.py} runs them. They check: the formula \eqref{eq:levy} for the characteristic exponent and the integral $\int_0^\infty(\cos tu-\one_{u\le1})u^{-1}du=-\gamma-\log t$ numerically; the stability relation; positivity and normalization of the density of $Z$; the bound \eqref{eq:chernoff} exactly; the critical-window algebra; the convergence of the exact finite-$N$ characteristic function of $S_{N,p}/p-\log(Np)$ to \eqref{eq:charZ} for $N$ up to $10^6$ (with error of order $p$); Lemmas~\ref{lem:primorial} and~\ref{lem:subsetsum} and the inequalities of Lemma~\ref{lem:discard}; the parameter identities of Proposition~\ref{prop:cancel}; exact toy versions of the large-prime cancellation and of the prime-power descent; subset sums of dense sets containing long intervals (Lemma~\ref{lem:SV}); Lemma~\ref{lem:divisors} for $z=40$; the residue-filling and interval-extension steps of Proposition~\ref{prop:completion}; and the size relations of Sections~\ref{sec:completion}--\ref{sec:proof}. These checks are not part of the proofs.
+
+%======================================================================
+\section*{Declarations}
+%======================================================================
+\textbf{Author contributions.} The author is the sole author and is responsible for the mathematical content, computational verification, interpretation, writing and final approval of the manuscript.\\
+\textbf{AI assistance.} OpenAI's ChatGPT (GPT-6 family; accessed in November 2026 at \url{https://chatgpt.com}) was used to explore proof strategies, develop and check portions of the argument, compare the literature, and revise the exposition and \LaTeX\ source. The author takes responsibility for the mathematical statements, proofs, references and final text.\\
+\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.\\
+\textbf{Competing interests.} The author declares none.\\
+\textbf{Data availability.} No data sets were generated or analysed. The verification scripts are available at \url{https://github.com/ramanujamath/random-egyptian-fractions-threshold}.
+
+\begin{thebibliography}{8}
+
+\bibitem{Bloom}
+T.~F. Bloom, On a density conjecture about unit fractions (with an appendix by T.~F. Bloom and B.~Mehta), \emph{J. Eur. Math. Soc.} \textbf{27} (2025), no.~11, 4563--4589.
+
+\bibitem{CFHMPSV}
+D.~Conlon, J.~Fox, X.~He, D.~Mubayi, H.~T. Pham, A.~Suk and J.~Verstra\"ete, A question of Erd\H{o}s and Graham on Egyptian fractions, \emph{Discrete Analysis} 2025, Paper No.~28.
+
+\bibitem{Croot1999}
+E.~S. Croot III, On some questions of Erd\H{o}s and Graham about Egyptian fractions, \emph{Mathematika} \textbf{46} (1999), no.~2, 359--372.
+
+\bibitem{Croot2003}
+E.~S. Croot III, On a coloring conjecture about unit fractions, \emph{Ann. of Math. (2)} \textbf{157} (2003), no.~2, 545--556.
+
+\bibitem{LiuSawhney}
+Y.~P. Liu and M.~Sawhney, On further questions regarding unit fractions, \emph{Int. Math. Res. Not. IMRN} 2026, no.~2, rnaf382.
+
+\bibitem{Martin}
+G.~Martin, Denser Egyptian fractions, \emph{Acta Arith.} \textbf{95} (2000), no.~3, 231--260.
+
+\bibitem{SzemerediVu}
+E.~Szemer\'edi and V.~Vu, Long arithmetic progressions in sumsets: thresholds and bounds, \emph{J. Amer. Math. Soc.} \textbf{19} (2006), no.~1, 119--169.
+
+\end{thebibliography}
+
+\end{document}
